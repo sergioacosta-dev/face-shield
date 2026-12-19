@@ -90,9 +90,9 @@ Held-out recognizer: ArcFace (`insightface` buffalo_l). Faces are clustered by i
 | Epsilon | PSNR | Same-person pairs matched | 2-way identification |
 |---|---|---|---|
 | none | – | 90.3% | 100% |
-| 0.05 (default) | 42.6 dB | 55.1% | 100% |
+| 0.05 | 42.6 dB | 55.1% | 100% |
 | 0.10 | 38.0 dB | 37.4% | 100% |
-| 0.15 | 35.1 dB | 26.7% (6 of 77 faces no longer detected) | 95.8% |
+| 0.15 (default) | 35.1 dB | 26.7% (6 of 77 faces no longer detected) | 95.8% |
 
 Random noise of the same magnitude leaves matching at 84-89%, so the drop is the adversarial
 pattern. Small sample (two people), one held-out model, PSNR only (not eyeballed; below ~40 dB
