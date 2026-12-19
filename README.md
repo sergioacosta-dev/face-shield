@@ -22,11 +22,9 @@ Three tabs in `main.py`:
   (`facenet_pytorch`, InceptionResnetV1 pretrained on VGGFace2) as a surrogate
   model. Maximizes the angular distance between the original and perturbed
   face embeddings, within an ε-ball so the noise stays imperceptible.
-  Adversarial examples are known to transfer across models to some degree, so
-  this isn't limited to fooling FaceNet specifically — but it hasn't been
-  validated here against a real production face-ID system, only measured via
-  cosine distance on the FaceNet surrogate (see `test_engine.py` and the open
-  item below).
+  Adversarial examples transfer across models only partially: against ArcFace
+  (a model the noise never saw) it lowers same-person matching but does not stop
+  identification — see **Measured** below. It is not a guarantee of privacy.
 - **Wearable patterns**: Adam-optimized patch that pushes its own FaceNet
   embedding as far as possible from any identity cluster. A separate body-patch
   mode targets Faster R-CNN (ResNet50-FPN v2) person detection instead, based
@@ -75,13 +73,35 @@ Downloads a public-domain portrait from Wikimedia, applies protection, and
 reports faces detected, before/after cosine similarity, pixel-difference
 stats, and PSNR (>40 dB = imperceptible to the eye). Saves
 `original.png`/`protected.png`/`diff_amplified.png` for visual inspection.
-This is the only test coverage that exists — there's no unit test suite for
-the GUI or the individual engine methods.
+There's no unit test suite for the GUI or most engine methods; `test_load.py`
+is a smoke test that the model weights load on current PyTorch.
+
+### Measured: does the noise transfer? (`eval_transfer.py`)
+
+```bash
+pip install insightface onnxruntime opencv-python-headless
+python eval_transfer.py PHOTO_DIR 0.05 0.10 0.15     # PHOTO_DIR: read-only, unlabelled photos
+```
+
+Held-out recognizer: ArcFace (`insightface` buffalo_l). Faces are clustered by identity;
+"matched" is the share of same-person pairs above the 1%-false-match threshold. Run
+2026-12-18 on 77 faces of two people (52 photos), JPEG q85 re-compression made no difference:
+
+| Epsilon | PSNR | Same-person pairs matched | 2-way identification |
+|---|---|---|---|
+| none | – | 90.3% | 100% |
+| 0.05 (default) | 48.1 dB | 76.4% | 100% |
+| 0.10 | 43.9 dB | 67.1% | 98.7% |
+| 0.15 | 40.9 dB | 62.4% | 97.3% |
+
+Random noise of the same magnitude leaves matching at 87–90%, so the drop is the adversarial
+pattern. Small sample (two people), one held-out model, PSNR only (not eyeballed).
+Takeaway: it dents recognition; someone holding other photos of you can still identify you.
 
 ## Known gaps
 
-- No empirical validation against a real (non-surrogate) face-ID system —
-  everything is measured via cosine distance on the FaceNet surrogate model.
+- Validated against one held-out model (ArcFace) on a small sample; not against
+  commercial face-ID services. Protection is partial (see **Measured**).
 - Wearable patterns (glasses/patch/body) are optimized and saved, but never
   tested against a live camera or an actual printout.
 - Video output drops audio (`protect_video`); re-mux with ffmpeg if needed —
