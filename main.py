@@ -148,7 +148,7 @@ class FaceShieldApp(ctk.CTk):
         self.d_eps_lbl = ctk.CTkLabel(ctrl, text="Medium  (ε = 0.050)", text_color="gray",
                                       font=ctk.CTkFont(size=11))
         ctk.CTkSlider(
-            ctrl, from_=0.01, to=0.12, variable=self.d_eps,
+            ctrl, from_=0.01, to=0.20, variable=self.d_eps,
             command=self._on_eps_change,
         ).pack(fill="x", padx=16, pady=(3, 0))
         self.d_eps_lbl.pack(pady=(0, 4))

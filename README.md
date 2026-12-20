@@ -85,18 +85,20 @@ python eval_transfer.py PHOTO_DIR 0.05 0.10 0.15     # PHOTO_DIR: read-only, unl
 
 Held-out recognizer: ArcFace (`insightface` buffalo_l). Faces are clustered by identity;
 "matched" is the share of same-person pairs above the 1%-false-match threshold. Run
-2026-12-18 on 77 faces of two people (52 photos), JPEG q85 re-compression made no difference:
+2026-12-18 on 77 faces of two people (52 photos); JPEG q85 re-compression made no difference:
 
 | Epsilon | PSNR | Same-person pairs matched | 2-way identification |
 |---|---|---|---|
 | none | – | 90.3% | 100% |
-| 0.05 (default) | 48.1 dB | 76.4% | 100% |
-| 0.10 | 43.9 dB | 67.1% | 98.7% |
-| 0.15 | 40.9 dB | 62.4% | 97.3% |
+| 0.05 (default) | 42.6 dB | 55.1% | 100% |
+| 0.10 | 38.0 dB | 37.4% | 100% |
+| 0.15 | 35.1 dB | 26.7% (6 of 77 faces no longer detected) | 95.8% |
 
-Random noise of the same magnitude leaves matching at 87–90%, so the drop is the adversarial
-pattern. Small sample (two people), one held-out model, PSNR only (not eyeballed).
-Takeaway: it dents recognition; someone holding other photos of you can still identify you.
+Random noise of the same magnitude leaves matching at 84-89%, so the drop is the adversarial
+pattern. Small sample (two people), one held-out model, PSNR plus one eyeballed sample (the
+owner found 0.10 starts to look off, so 0.05 is the default; 0.10 and above are visible). An earlier version of this table was wrong: PGD started at the
+original image where the gradient is zero, so most faces got no noise at all (fixed by a random start).
+Takeaway: it clearly weakens pair matching, but someone holding a gallery of other photos of you can still pick you out (2-way identification stayed ~100%).
 
 ## Known gaps
 
