@@ -144,8 +144,8 @@ class FaceShieldApp(ctk.CTk):
 
         # Strength slider
         ctk.CTkLabel(ctrl, text="Protection Strength", anchor="w").pack(fill="x", padx=16)
-        self.d_eps = ctk.DoubleVar(value=0.15)
-        self.d_eps_lbl = ctk.CTkLabel(ctrl, text="Strong  (ε = 0.150)", text_color="gray",
+        self.d_eps = ctk.DoubleVar(value=0.05)
+        self.d_eps_lbl = ctk.CTkLabel(ctrl, text="Medium  (ε = 0.050)", text_color="gray",
                                       font=ctk.CTkFont(size=11))
         ctk.CTkSlider(
             ctrl, from_=0.01, to=0.20, variable=self.d_eps,
@@ -455,7 +455,7 @@ class FaceShieldApp(ctk.CTk):
 
     def _on_eps_change(self, value) -> None:
         v = float(value)
-        level = "Subtle" if v < 0.07 else "Medium" if v < 0.11 else "Strong"
+        level = "Subtle" if v < 0.035 else "Medium" if v < 0.075 else "Strong"
         self.d_eps_lbl.configure(text=f"{level}  (ε = {v:.3f})")
 
     def _apply_protection(self) -> None:

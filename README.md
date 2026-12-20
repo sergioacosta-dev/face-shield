@@ -90,13 +90,13 @@ Held-out recognizer: ArcFace (`insightface` buffalo_l). Faces are clustered by i
 | Epsilon | PSNR | Same-person pairs matched | 2-way identification |
 |---|---|---|---|
 | none | – | 90.3% | 100% |
-| 0.05 | 42.6 dB | 55.1% | 100% |
+| 0.05 (default) | 42.6 dB | 55.1% | 100% |
 | 0.10 | 38.0 dB | 37.4% | 100% |
-| 0.15 (default) | 35.1 dB | 26.7% (6 of 77 faces no longer detected) | 95.8% |
+| 0.15 | 35.1 dB | 26.7% (6 of 77 faces no longer detected) | 95.8% |
 
 Random noise of the same magnitude leaves matching at 84-89%, so the drop is the adversarial
-pattern. Small sample (two people), one held-out model, PSNR only (not eyeballed; below ~40 dB
-the noise may become visible). An earlier version of this table was wrong: PGD started at the
+pattern. Small sample (two people), one held-out model, PSNR plus one eyeballed sample (the
+owner found 0.10 starts to look off, so 0.05 is the default; 0.10 and above are visible). An earlier version of this table was wrong: PGD started at the
 original image where the gradient is zero, so most faces got no noise at all (fixed by a random start).
 Takeaway: it clearly weakens pair matching, but someone holding a gallery of other photos of you can still pick you out (2-way identification stayed ~100%).
 
